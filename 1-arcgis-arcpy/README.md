@@ -2,7 +2,7 @@
 
 O contexto completo desta análise, incluindo a motivação, está publicado no LinkedIn:
 
-📝 [Se quisermos agir antes que a água suba, precisamos saber por onde ela corre](https://www.linkedin.com/posts/bcandeia_se-quisermos-agir-antes-que-a-agua-suba-precisamos-saber-por-onde-ela-corre)
+📝 [Se quisermos agir antes que a água suba, precisamos saber por onde ela corre](https://www.linkedin.com/pulse/se-quisermos-agir-antes-que-%C3%A1gua-suba-precisamos-saber-bruna-candeia-ykaff/)
 
 **Resumo:** extração de rede de drenagem a partir de um DEM/SRTM, usando o
 ArcPy Package e a extensão Spatial Analyst do ArcGIS, através da sequência
