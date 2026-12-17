@@ -64,8 +64,8 @@ Baixe-os e coloque em `dados/entrada/` antes de rodar qualquer script:
 
 | Arquivo | Fonte | Como obter |
 |---|---|---|
-| `srtm.tif` | USGS / INPE | [EarthExplorer](https://earthexplorer.usgs.gov/) · [Alaska SAR Facility](https://search.asf.alaska.edu/) · [OpenTopography](https://opentopography.org/) |
-| `SC_Municipios_2023/` (shapefile) | IBGE | [IBGE Geociências](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais.html) → Municípios → SC → 2023 |
+| `srtm.tif` | USGS / INPE | Baixe o tile SRTM 30m que cobre sua área de estudo em [EarthExplorer](https://earthexplorer.usgs.gov/), [Alaska SAR Facility](https://search.asf.alaska.edu/) ou [OpenTopography](https://opentopography.org/). No projeto original, foi usado o tile que cobre **Florianópolis/SC**. |
+| `SC_Municipios_2023/` (shapefile) | IBGE | [IBGE Geociências](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais.html) → Malhas territoriais → Municípios → selecione o **estado da sua área de estudo** → 2023. No projeto original: **Santa Catarina (SC)**. Extraia o `.zip` dentro de `dados/entrada/`. |
 
 ## Por que duas versões?
 
