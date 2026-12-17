@@ -22,30 +22,55 @@ E também a publicação acadêmica:
 
 ```
 drenagemSRTM/
+├── dados/
+│   ├── entrada/               # DEM e shapefile de município (ver instruções abaixo)
+│   └── resultados/
+│       ├── arcpy/             # stream_final.shp — saída do script ArcPy
+│       └── pysheds/           # rede_drenagem_pysheds.shp — saída do script PySheds
 ├── 1-arcgis-arcpy/
-│   ├── README.md            # contexto + link da publicação
-│   └── drenagem_arcpy.py    # versão original, via ArcPy (Esri)
+│   ├── README.md
+│   └── drenagem_arcpy.py      # versão com ArcPy (Esri) — requer licença
 └── 2-open-source/
-    ├── README.md            # instruções + onde baixar um SRTM gratuito
-    └── drenagem_whitebox.py # mesma análise, via WhiteboxTools (open-source)
+    ├── README.md
+    └── drenagem_pysheds.py    # versão com PySheds (open-source) — sem licença
 ```
 
 ## As duas abordagens
 
 ### 1. ArcPy (Esri)
 Script stand-alone em Python usando o ArcPy Package e a extensão Spatial
-Analyst do ArcGIS. Requer licença ArcGIS Desktop/Pro ativa.
+Analyst do ArcGIS Pro. Requer licença ArcGIS ativa. Processa o SRTM original
+diretamente — o ArcPy ignora células NoData nativamente em todos os passos
+do pipeline hidrológico.
 
-### 2. Open-source (WhiteboxTools)
+### 2. Open-source (PySheds)
 Mesma sequência de análise hidrológica (fill → flow direction → flow
-accumulation → limiar → stream extraction), usando a biblioteca gratuita e
-multiplataforma WhiteboxTools. Não depende de licença — qualquer pessoa pode
+accumulation → limiar → stream extraction), usando a biblioteca gratuita
+e multiplataforma PySheds. Não depende de licença — qualquer pessoa pode
 clonar este repositório, baixar um DEM público e rodar a análise localmente.
+
+## Resultados
+
+A pasta `dados/resultados/` contém os shapefiles da última versão validada de
+cada abordagem — prontos para abrir no ArcGIS, QGIS ou qualquer SIG, sem
+precisar rodar nada. Ao executar os scripts, a saída vai para `saida/` (dentro
+de cada pasta de metodologia); copiar para `dados/resultados/` é uma decisão
+consciente de "esse resultado estou endossando."
+
+## Dados de entrada
+
+Os arquivos de entrada **não estão no repositório** por serem muito grandes.
+Baixe-os e coloque em `dados/entrada/` antes de rodar qualquer script:
+
+| Arquivo | Fonte | Como obter |
+|---|---|---|
+| `srtm.tif` | USGS / INPE | [EarthExplorer](https://earthexplorer.usgs.gov/) · [Alaska SAR Facility](https://search.asf.alaska.edu/) · [OpenTopography](https://opentopography.org/) |
+| `SC_Municipios_2023/` (shapefile) | IBGE | [IBGE Geociências](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais.html) → Municípios → SC → 2023 |
 
 ## Por que duas versões?
 
 O ArcPy é o padrão em muitas prefeituras e órgãos públicos que já operam com
-licenciamento Esri. Já o WhiteboxTools permite replicar a mesma metodologia
-sem custo de licença, em qualquer sistema operacional — útil para portfólio,
-ensino, ou times sem acesso a ferramentas proprietárias. Este projeto documenta
-as duas, mantendo a mesma lógica metodológica publicada no SBSR 2023.
+licenciamento Esri. O PySheds permite replicar a mesma metodologia sem custo
+de licença, em qualquer sistema operacional — útil para portfólio, ensino, ou
+times sem acesso a ferramentas proprietárias. Este projeto documenta as duas,
+mantendo a mesma lógica metodológica publicada no SBSR 2023.

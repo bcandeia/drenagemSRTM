@@ -2,34 +2,36 @@
 """
 Script: drenagem_arcpy.py
 Descrição: Gera rede de drenagem a partir de um DEM usando ArcPy.
-Autor: @bcandeia e @nathaliaolisil 
+Autor: @bcandeia e @nathaliaolisil
 Como usar:
-1. Ajuste o caminho da variável `wksp` para a pasta de trabalho.
-2. Garanta que o Spatial Analyst esteja habilitado na licença.
-3. Substitua 'outraster' (DEM) ou demais variáveis conforme necessário.
+1. Garanta que o Spatial Analyst esteja habilitado na licença.
+2. Ajuste DEM_ENTRADA se quiser usar outro raster de entrada.
 """
 
-# Importar módulos ArcPy
+import os
 import arcpy
 from arcpy import env
 from arcpy.sa import *
 
-# Verificar licença do Spatial Analyst
 arcpy.CheckOutExtension("spatial")
+arcpy.env.overwriteOutput = True
 
-# Definir workspace
-wksp = env.workspace = r"C:\drenagem"  # <- Ajuste para o seu diretório
+_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Atribuir variáveis de entrada/saída
-inFill                 = wksp + "\\fill"
-in_flow_direction_raster = wksp + "\\fd"
-in_conditional_raster  = wksp + "\\fa"
-inStreamRaster         = wksp + "\\con_final"  # raster binário (1 = canal)
-outStreamFeats         = wksp + "\\stream_final"  # shapefile de saída
+DEM_ENTRADA = os.path.join(_RAIZ, "dados", "entrada", "srtm.tif")
+PASTA_SAIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "saida")
+os.makedirs(PASTA_SAIDA, exist_ok=True)
 
-# ------------------------------------------------------------------
+wksp = env.workspace = PASTA_SAIDA
+
+inFill                   = os.path.join(wksp, "fill")
+in_flow_direction_raster = os.path.join(wksp, "fd")
+in_conditional_raster    = os.path.join(wksp, "fa")
+inStreamRaster           = os.path.join(wksp, "con_final")
+outStreamFeats           = os.path.join(wksp, "stream_final")
+
 # Passo 1: Fill
-outFill = Fill(wksp + "\\grid", "")
+outFill = Fill(DEM_ENTRADA, "")
 outFill.save(inFill)
 
 # Passo 2: Flow Direction

@@ -1,0 +1,37 @@
+# ── Saídas dos scripts (intermediários gerados localmente) ───────────────────
+1-arcgis-arcpy/saida/
+2-open-source/saida/
+
+# ── Ambientes virtuais ────────────────────────────────────────────────────────
+venv/
+.venv/
+venv-pysheds/
+**/venv/
+**/venv-pysheds/
+
+# ── Dados de entrada (arquivos grandes — baixar conforme README) ──────────────
+dados/entrada/srtm.tif
+dados/entrada/srtm.tfw
+dados/entrada/SC_Municipios_2023.zip
+dados/entrada/SC_Municipios_2023/
+
+# ── Arquivos temporários do ArcGIS (ESRI Grid, índices, locks) ───────────────
+**/fill/
+**/fd/
+**/fa/
+**/con_final/
+**/dem_recortado/
+**/grid/
+**/info/
+*.aux.xml
+*.ovr
+*.sbn
+*.sbx
+*.cpg
+*.lock
+*.sr.lock
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
