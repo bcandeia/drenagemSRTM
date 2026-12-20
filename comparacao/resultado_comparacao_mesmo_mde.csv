@@ -1,0 +1,7 @@
+dominio,tolerancia_m,completude_pct,correcao_pct,qualidade_pct
+rede completa (arquivos do repositório),30,63.3,68.5,49.0
+rede completa (arquivos do repositório),60,76.1,81.0,64.5
+rede completa (arquivos do repositório),90,84.1,88.0,75.5
+somente terra firme do município,30,63.3,68.6,49.1
+somente terra firme do município,60,76.1,81.0,64.5
+somente terra firme do município,90,84.1,88.0,75.5

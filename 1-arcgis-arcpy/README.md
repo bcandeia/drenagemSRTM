@@ -41,6 +41,11 @@ exista na raiz do repositório.
 Os arquivos intermediários (fill, fd, fa, con_final) e o resultado final
 (`stream_final.shp`) são salvos em `saida/`, criada automaticamente.
 
+> O script lê o SRTM original, sem recorte nem máscara do mar (no SRTM, o
+> oceano tem elevação 0). Para comparar com a versão PySheds usando exatamente
+> a mesma entrada, veja [`../comparacao`](../comparacao) e a seção "Comparação
+> das duas redes" no [README raiz](../README.md).
+
 ---
 
 ⬅️ [Voltar para a visão geral do projeto](../README.md)

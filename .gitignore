@@ -1,6 +1,7 @@
 # ── Saídas dos scripts (intermediários gerados localmente) ───────────────────
 1-arcgis-arcpy/saida/
 2-open-source/saida/
+comparacao/saidas/
 
 # ── Ambientes virtuais ────────────────────────────────────────────────────────
 venv/

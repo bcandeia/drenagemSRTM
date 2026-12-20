@@ -38,31 +38,35 @@ venv-pysheds\Scripts\python drenagem_pysheds.py
 
 | Etapa | Função PySheds | Equivalente ArcPy |
 |---|---|---|
-| 0. Pré-processamento | `rasterio.mask` + recorte municipal | *(implícito — ver nota abaixo)* |
+| 0. Preparação do DEM | `rasterio.mask` + recorte municipal + máscara do mar | *(o script do ArcPy não faz esta etapa — ver nota abaixo)* |
 | 1. Preenchimento de depressões | `fill_pits` + `fill_depressions` + `resolve_flats` | `Fill` |
 | 2. Direção de fluxo (D8) | `flowdir` | `FlowDirection` |
 | 3. Fluxo acumulado | `accumulation` | `FlowAccumulation` |
 | 4. Limiar condicional | `acc > 150` | `Con (VALUE > 150)` |
 | 5. Raster para vetor | `extract_river_network` | `StreamToFeature` |
 
-### Nota metodológica — por que há um pré-processamento aqui e não no ArcPy
+### Nota metodológica — preparação do DEM (recorte e máscara do mar)
 
-O ArcPy ignora células NoData nativamente em todos os passos do pipeline
-hidrológico (Fill, FlowDirection, FlowAccumulation). Isso significa que,
-ao processar o SRTM de Florianópolis, o ArcPy descarta automaticamente os
-pixels de oceano (elevação 0) e os pixels fora do extent, sem gerar fluxo
-artificial para essas regiões.
+No SRTM, o oceano tem elevação 0 — não é NoData — e superfícies de água planas
+(mar, lagoas) entram no modelo como terreno plano
+([USGS, SRTM Water Body Data](https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-water-body)).
+No caso de Florianópolis (uma ilha), se essas células entram no cálculo, o D8
+roteia o fluxo para elas e a rede sai com listras paralelas, verticais ou
+diagonais.
 
-O PySheds não tem esse comportamento implícito: durante `fill_pits` e
-`fill_depressions`, células com valor NoData são tratadas como elevação
-válida. No caso de Florianópolis (uma ilha), os pixels de oceano têm
-elevação 0 real no SRTM — não são NoData — e o D8 roteia todo o fluxo
-para eles, gerando artefatos diagonais graves no resultado vetorial.
+Por isso este script prepara o DEM antes do pipeline: recorta ao perímetro
+municipal (shapefile do IBGE) e marca como NoData as células com elevação
+menor ou igual a zero.
 
-A solução é recortar o DEM ao perímetro municipal antes do processamento,
-usando o shapefile do IBGE, e marcar os pixels de oceano remanescentes como
-NoData. Esse passo explícito é o equivalente do que o ArcPy faz implicitamente,
-garantindo que ambos os scripts partam do mesmo dado efetivo.
+Duas observações:
+
+- A regra "elevação ≤ 0" é uma aproximação. O mais adequado é uma máscara de
+  água (como a do SRTM Water Body Data), porque terra afastada da costa pode ter
+  valores negativos no SRTM.
+- O script do ArcPy deste repositório lê o SRTM original, sem essa preparação.
+  Para comparar as ferramentas com a mesma entrada, o fluxo do ArcPy foi rodado
+  também sobre este DEM preparado; veja a seção "Comparação das duas redes" no
+  [README raiz](../README.md) e a pasta [`../comparacao`](../comparacao).
 
 ## Resultado
 

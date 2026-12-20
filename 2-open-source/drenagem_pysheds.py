@@ -16,16 +16,19 @@ Pré-requisito do ambiente:
     py -3.12 -m venv venv-pysheds
     venv-pysheds\\Scripts\\pip install pysheds rasterio "numpy==1.26.4" pyshp pyproj shapely
 
-Nota metodológica — Recorte prévio ao perímetro municipal:
-    O ArcPy ignora células NoData nativamente em todos os passos do pipeline
-    (Fill, FlowDirection, FlowAccumulation). PySheds e WhiteboxTools não têm
-    esse comportamento implícito: tratam NoData como elevação válida durante
-    fill_pits e fill_depressions, o que roteia fluxo artificialmente para o
-    oceano e gera artefatos diagonais no resultado vetorial.
-    A solução é recortar o DEM ao perímetro municipal antes do processamento —
-    o que torna o dado de entrada equivalente ao que o ArcPy processa
-    efetivamente. O recorte usa o shapefile de municípios do IBGE 2023
-    (SC_Municipios_2023.shp), o mesmo usado no drenagem_whitebox.py.
+Nota metodológica — Preparação do DEM (recorte e máscara do mar):
+    No SRTM o oceano tem elevação 0 (não é NoData), e superfícies de água
+    planas (mar, lagoas) entram no modelo como terreno plano. Se essas células
+    entram no cálculo, o D8 roteia o fluxo para elas e a rede sai com listras
+    paralelas, verticais ou diagonais. Por isso o DEM é preparado antes do
+    pipeline: recortado ao perímetro municipal (IBGE 2023,
+    SC_Municipios_2023.shp) e com as células de elevação <= 0 marcadas como
+    NoData.
+    A regra "<= 0" é uma aproximação; o mais adequado é uma máscara de água
+    (como a do SRTM Water Body Data).
+    O drenagem_arcpy.py do repositório lê o SRTM original, sem essa
+    preparação. Para comparar as duas ferramentas com a mesma entrada, veja a
+    pasta comparacao/ e a seção "Comparação das duas redes" do README raiz.
 """
 
 import glob
@@ -72,8 +75,7 @@ def obter_geometria_municipio(shp_path: str, nome: str, crs_destino: str):
 def preparar_dem(dem_entrada: str, pasta_saida: str, shp_municipios: str, nome_municipio: str) -> str:
     """Recorta o DEM ao perímetro municipal e marca oceano como NoData.
 
-    Necessário porque PySheds não ignora NoData nativamente nos passos de
-    preenchimento de depressões — diferença de comportamento em relação ao ArcPy
+    Necessário porque o oceano tem elevação 0 no SRTM e atrairia todo o fluxo
     (ver nota metodológica no cabeçalho do script).
     """
     dem_preparado = os.path.join(pasta_saida, "dem_preparado_pysheds.tif")
